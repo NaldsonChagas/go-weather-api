@@ -1,0 +1,213 @@
+basePath: /
+definitions:
+  internal_adapters_in_http.CityResponse:
+    properties:
+      country:
+        type: string
+      created_at:
+        type: string
+      id:
+        type: string
+      latitude:
+        type: number
+      longitude:
+        type: number
+      name:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  internal_adapters_in_http.CreateCityRequest:
+    properties:
+      country:
+        type: string
+      latitude:
+        type: number
+      longitude:
+        type: number
+      name:
+        type: string
+    type: object
+  internal_adapters_in_http.UpdateCityRequest:
+    properties:
+      country:
+        type: string
+      latitude:
+        type: number
+      longitude:
+        type: number
+      name:
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: City management API with weather validation via Open-Meteo
+  title: Go Hex API
+  version: "1.0"
+paths:
+  /cities:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/internal_adapters_in_http.CityResponse'
+            type: array
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: List all cities
+      tags:
+      - cities
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: City data
+        in: body
+        name: city
+        required: true
+        schema:
+          $ref: '#/definitions/internal_adapters_in_http.CreateCityRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/internal_adapters_in_http.CityResponse'
+        "422":
+          description: Unprocessable Entity
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Create a new city
+      tags:
+      - cities
+  /cities/{id}:
+    delete:
+      parameters:
+      - description: City UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Delete a city
+      tags:
+      - cities
+    get:
+      parameters:
+      - description: City UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_adapters_in_http.CityResponse'
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Get a city by ID
+      tags:
+      - cities
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: City UUID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: City data
+        in: body
+        name: city
+        required: true
+        schema:
+          $ref: '#/definitions/internal_adapters_in_http.UpdateCityRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_adapters_in_http.CityResponse'
+        "404":
+          description: Not Found
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "422":
+          description: Unprocessable Entity
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "500":
+          description: Internal Server Error
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Update a city
+      tags:
+      - cities
+  /health:
+    get:
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      summary: Health check
+      tags:
+      - system
+swagger: "2.0"
