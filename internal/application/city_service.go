@@ -7,16 +7,17 @@ import (
 	"github.com/naldsonChagas/go-hex-api/internal/domain"
 	"github.com/naldsonChagas/go-hex-api/internal/ports/in"
 	"github.com/naldsonChagas/go-hex-api/internal/ports/out"
+	"github.com/naldsonChagas/go-hex-api/internal/repositories"
 )
 
 var _ in.CityUseCase = (*CityUseCase)(nil)
 
 type CityUseCase struct {
-	repo          out.CityRepository
+	repo          repositories.CityRepository
 	weatherClient out.WeatherClient
 }
 
-func NewCityUseCase(repo out.CityRepository, wc out.WeatherClient) *CityUseCase {
+func NewCityUseCase(repo repositories.CityRepository, wc out.WeatherClient) *CityUseCase {
 	return &CityUseCase{repo: repo, weatherClient: wc}
 }
 
